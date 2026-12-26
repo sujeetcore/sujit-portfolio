@@ -11,8 +11,8 @@ const links = [
 ]
 
 const linkClass = ({ isActive }) =>
-  `block rounded-full px-4 py-2 text-sm font-medium transition ${
-    isActive ? 'bg-primary text-white' : 'text-muted hover:text-text'
+  `nav-link block rounded-full px-4 py-2 text-sm font-medium transition ${
+    isActive ? 'is-active' : 'text-muted hover:text-text'
   }`
 
 export default function Navbar() {
@@ -29,8 +29,12 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-muted/15 bg-bg/80 backdrop-blur-lg">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link to="/" onClick={close} className="font-display text-xl font-bold">
-          Sujit Sah
+        <Link to="/" onClick={close} className="brand-link" aria-label="Sujit Sah, home">
+          <span className="brand-mark" aria-hidden="true">SS</span>
+          <span className="brand-copy">
+            <span className="brand-name">Sujit Sah</span>
+            <span className="brand-role">Full Stack Developer</span>
+          </span>
         </Link>
 
         <div className="flex items-center gap-2">
@@ -38,7 +42,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2"
+            className="nav-action"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
             {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
@@ -46,16 +50,23 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="p-2 md:hidden"
+            className="nav-action md:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </nav>
 
-      {open && <ul className="space-y-1 px-5 pb-4 md:hidden">{items}</ul>}
+      <ul
+        id="mobile-navigation"
+        className={`mobile-navigation space-y-1 px-5 pb-4 md:hidden ${open ? 'is-open' : ''}`}
+        aria-hidden={!open}
+      >
+        {items}
+      </ul>
     </header>
   )
 }

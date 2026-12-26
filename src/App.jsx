@@ -27,8 +27,9 @@ export default function App() {
         <Blob className="-right-20 bottom-10 bg-secondary/20" x={-80} y={-60} />
       </div>
 
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 pt-24 pb-16">
+      <main id="main-content" tabIndex="-1" className="mx-auto w-full max-w-6xl flex-1 px-5 pt-24 pb-16">
         <AnimatePresence
           mode="wait"
           onExitComplete={() => window.scrollTo({ top: 0, behavior: 'instant' })}

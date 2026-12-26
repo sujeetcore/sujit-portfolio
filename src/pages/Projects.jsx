@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { projects } from '../data/projects.js'
-import { motion } from 'framer-motion'
 
 const filters = ['All', ...new Set(projects.flatMap((project) => project.tech))]
 
@@ -14,14 +13,17 @@ export default function Projects() {
       : projects.filter((project) => project.tech.includes(active))
 
   return (
-    <div className="pt-8">
-      <h1 className="font-display text-4xl font-bold">My Creative Projects</h1>
-      <p className="mt-3 max-w-xl text-muted">
-        A selection of the websites and web apps I've worked on. Pick a
-        technology to see where I've used it.
-      </p>
+    <div className="page-section page-projects pt-8">
+      <div className="page-intro">
+        <p className="eyebrow">Selected work</p>
+        <h1 className="page-title">My Creative Projects</h1>
+        <p className="page-description">
+          A selection of the websites and web apps I've worked on. Pick a
+          technology to see where I've used it.
+        </p>
+      </div>
 
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by technology">
+      <div className="project-filters mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by technology">
         {filters.map((filter) => (
           <button
             key={filter}
@@ -39,7 +41,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <p className="mt-6 text-sm text-muted" aria-live="polite">
+      <p className="project-count mt-6 text-sm text-muted" aria-live="polite">
         Showing {visible.length} of {projects.length} projects
       </p>
 

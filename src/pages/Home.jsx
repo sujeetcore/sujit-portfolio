@@ -11,27 +11,31 @@ const badges = ['React.js', 'JavaScript', 'Tailwind CSS', 'Vite']
 
 export default function Home() {
   return (
-    <div className="space-y-24">
+    <div className="home-page">
       <section className="grid items-center gap-12 pt-8 md:grid-cols-[3fr_2fr]">
         <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-6xl">
-            Sujit Sah
+          <div className="availability mb-5 inline-flex items-center gap-2 rounded-full border border-muted/20 bg-card/70 px-4 py-2 text-sm font-medium text-muted backdrop-blur">
+            <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]" />
+            Available for internships and opportunities
+          </div>
+          <p className="hero-kicker mb-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+            Full Stack Developer | React.js Enthusiast | Open Source Contributor
+          </p>
+          <h1 className="font-display text-4xl font-extrabold leading-[0.98] sm:text-6xl">
+            I build thoughtful digital experiences.
           </h1>
-          <p className="mt-3 bg-gradient-to-r from-primary to-secondary bg-clip-text font-display text-xl font-semibold text-transparent sm:text-2xl">
-            Frontend Developer | React.js Developer
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">
+            Hi, I'm <strong className="font-semibold text-text">Sujit Sah</strong>, a React.js developer in Kathmandu,
+            Nepal, creating fast, responsive interfaces that turn ideas into practical products.
           </p>
-          <p className="mt-5 max-w-lg text-muted">
-            I'm a BIT student in Nepal who builds responsive, easy-to-use web
-            applications with React and Tailwind CSS.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Button to="/projects">View My Projects</Button>
             <Button to="/contact" variant="outline">Contact Me</Button>
           </div>
-          <div className="mt-8">
+          <div className="mt-7">
             <SocialIcons />
           </div>
-          <ul className="mt-6 flex flex-wrap gap-2">
+          <ul className="mt-7 flex flex-wrap gap-2">
             {badges.map((badge) => (
               <li key={badge} className="rounded-full border border-muted/20 bg-card/60 px-4 py-1.5 text-sm backdrop-blur">
                 {badge}
@@ -40,8 +44,8 @@ export default function Home() {
           </ul>
         </motion.div>
 
-        <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity }} className="mx-auto w-64 rounded-full bg-gradient-to-br from-primary to-secondary p-1 sm:w-80">
-          <div className="relative grid aspect-square place-items-center overflow-hidden rounded-full bg-card">
+        <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity }} className="hero-photo mx-auto w-64 rounded-[2.25rem] bg-gradient-to-br from-primary to-secondary p-[2px] sm:w-80">
+          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2.15rem] bg-card">
             <span className="font-display text-6xl font-bold text-muted">SS</span>
             <img
               src="/images/profile.jpg"

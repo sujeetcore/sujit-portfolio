@@ -44,8 +44,9 @@ export default function About() {
           />
         </div>
         <div>
-          <h1 className="font-display text-4xl font-bold">About me</h1>
-          <p className="mt-4 text-muted">
+          <p className="eyebrow">A little about me</p>
+          <h1 className="page-title">About me</h1>
+          <p className="page-description mt-4">
             I'm Sujit Sah, a Bachelor of Information Technology student and
             frontend developer. I enjoy turning ideas into websites that are
             clear, fast and comfortable to use on any screen.
@@ -53,7 +54,7 @@ export default function About() {
           <a
             href="/Sujit-Sah-CV.pdf"
             download
-            className="mt-6 inline-block rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+            className="action-button action-button-primary mt-6"
           >
             Download CV
           </a>

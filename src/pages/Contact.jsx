@@ -51,11 +51,14 @@ export default function Contact() {
   }
 
   return (
-    <div className="pt-8">
-      <h1 className="font-display text-4xl font-bold">Let's Work Together</h1>
-      <p className="mt-3 max-w-xl text-muted">
-        Have a project, internship or question? Send me a message.
-      </p>
+    <div className="page-section page-contact pt-8">
+      <div className="page-intro">
+        <p className="eyebrow">Get in touch</p>
+        <h1 className="page-title">Let's Work Together</h1>
+        <p className="page-description">
+          Have a project, internship or question? Send me a message.
+        </p>
+      </div>
 
       <div className="mt-10 grid gap-8 md:grid-cols-[1fr_2fr]">
         <div className="space-y-4">
@@ -72,7 +75,7 @@ export default function Contact() {
           <SocialIcons />
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl border border-muted/15 bg-card/70 p-6 backdrop-blur">
+        <form onSubmit={handleSubmit} noValidate className="contact-form space-y-5 rounded-2xl border border-muted/15 bg-card/70 p-6 backdrop-blur">
           {fields.map(({ name, label, multiline, ...rest }) => {
             const Field = multiline ? 'textarea' : 'input'
             return (
@@ -84,6 +87,7 @@ export default function Contact() {
                   value={values[name]}
                   onChange={handleChange}
                   rows={multiline ? 5 : undefined}
+                  required
                   aria-invalid={Boolean(errors[name])}
                   aria-describedby={errors[name] ? `${name}-error` : undefined}
                   className="mt-1 w-full rounded-xl border border-muted/30 bg-bg px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/40"

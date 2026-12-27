@@ -69,8 +69,9 @@ export default function Home() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-xl leading-7 text-muted sm:text-lg">
-            Hi, I'm <strong className="text-text">Sujit Sah</strong>, a Full Stack Developer from Kathmandu, Nepal, passionate about building modern, responsive, 
-            and user-friendly web applications using React.js, Django, and PostgreSQL.
+            Hi, I'm <strong className="text-text">Sujit Sah</strong>, a Full Stack Developer from Kathmandu,
+            Nepal, passionate about building modern, responsive and user-friendly web applications using
+            React.js, Django and PostgreSQL.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap gap-3">

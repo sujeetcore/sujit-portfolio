@@ -1,4 +1,6 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion'
+import { Code, Smartphone, Zap } from 'lucide-react'
 import Button from '../components/Button.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -7,45 +9,85 @@ import SocialIcons from '../components/SocialIcons.jsx'
 import { projects } from '../data/projects.js'
 import { skills } from '../data/skills.js'
 
-const badges = ['React.js', 'JavaScript', 'Tailwind CSS', 'Vite']
+const roles = ['Aspiring Software Engineer', 'Full Stack Developer', 'Tech Enthusiast']
+const tech = skills.flatMap(({ items }) => items)
+
+const services = [
+  { icon: Code, title: 'React applications', text: 'Reusable components and clean, readable code.' },
+  { icon: Smartphone, title: 'Responsive design', text: 'Layouts that work on phones, tablets and desktops.' },
+  { icon: Zap, title: 'Smooth interfaces', text: 'Fast pages with purposeful animation.' },
+]
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
+const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
 
 export default function Home() {
+  const [role, setRole] = useState(0)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+
+  useEffect(() => {
+    if (reduceMotion) return
+    const timer = setInterval(() => setRole((r) => (r + 1) % roles.length), 2500)
+    return () => clearInterval(timer)
+  }, [reduceMotion])
+
   return (
-    <div className="home-page">
+    <div className="home-page space-y-28">
+      <motion.div
+        className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-primary to-secondary"
+        style={{ scaleX: scrollYProgress }}
+      />
+
       <section className="grid items-center gap-12 pt-8 md:grid-cols-[3fr_2fr]">
-        <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-          <div className="availability mb-5 inline-flex items-center gap-2 rounded-full border border-muted/20 bg-card/70 px-4 py-2 text-sm font-medium text-muted backdrop-blur">
-            <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]" />
+        <motion.div variants={container} initial="hidden" animate="show">
+          <motion.div variants={item} className="mb-5 inline-flex items-center gap-2 rounded-full border border-muted/20 bg-card/70 px-4 py-2 text-sm text-muted backdrop-blur">
+            <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
             Available for internships and opportunities
-          </div>
-          <p className="hero-kicker mb-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-            Full Stack Developer | React.js Enthusiast | Open Source Contributor
-          </p>
-          <h1 className="font-display text-4xl font-extrabold leading-[0.98] sm:text-6xl">
-            I build thoughtful digital experiences.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">
-            Hi, I'm <strong className="font-semibold text-text">Sujit Sah</strong>, a React.js developer in Kathmandu,
+          </motion.div>
+
+          <motion.div variants={item} className="mb-3 h-6 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p key={role} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+                {roles[role]}
+              </motion.p>
+            </AnimatePresence>
+          </motion.div>
+
+          <motion.h1 variants={item} className="font-display text-4xl font-extrabold leading-tight sm:text-6xl">
+            Turning Ideas into{' '}
+            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Modern Digital Experiences.
+            </span>
+          </motion.h1>
+
+          <motion.p variants={item} className="mt-5 max-w-xl leading-7 text-muted sm:text-lg">
+            Hi, I'm <strong className="text-text">Sujit Sah</strong>, a React.js developer in Kathmandu,
             Nepal, creating fast, responsive interfaces that turn ideas into practical products.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          </motion.p>
+
+          <motion.div variants={item} className="mt-7 flex flex-wrap gap-3">
             <Button to="/projects">View My Projects</Button>
             <Button to="/contact" variant="outline">Contact Me</Button>
-          </div>
-          <div className="mt-7">
+          </motion.div>
+
+          <motion.div variants={item} className="mt-7">
             <SocialIcons />
-          </div>
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {badges.map((badge) => (
-              <li key={badge} className="rounded-full border border-muted/20 bg-card/60 px-4 py-1.5 text-sm backdrop-blur">
-                {badge}
-              </li>
-            ))}
-          </ul>
+          </motion.div>
         </motion.div>
 
-        <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity }} className="hero-photo mx-auto w-64 rounded-[2.25rem] bg-gradient-to-br from-primary to-secondary p-[2px] sm:w-80">
-          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2.15rem] bg-card">
+        <motion.div
+          className="relative mx-auto w-64 sm:w-80"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+          transition={{ duration: 0.6, y: { duration: 5, repeat: Infinity } }}
+        >
+          <motion.div
+            className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary blur-2xl"
+            animate={{ opacity: [0.3, 0.6, 0.3] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
+          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2.25rem] border-2 border-primary bg-card">
             <span className="font-display text-6xl font-bold text-muted">SS</span>
             <img
               src="/images/profile.jpg"
@@ -57,13 +99,46 @@ export default function Home() {
         </motion.div>
       </section>
 
+      <div className="overflow-hidden border-y border-muted/15 py-5" aria-hidden="true">
+        <motion.ul
+          className="flex w-max"
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+        >
+          {[...tech, ...tech].map((name, i) => (
+            <li key={i} className="mr-4 rounded-full border border-muted/20 bg-card px-5 py-2 text-sm">
+              {name}
+            </li>
+          ))}
+        </motion.ul>
+      </div>
+
+      <Reveal>
+        <SectionTitle title="What I do" />
+        <div className="grid gap-5 md:grid-cols-3">
+          {services.map(({ icon: Icon, title, text }) => (
+            <motion.div key={title} whileHover={{ y: -8 }} className="rounded-2xl border border-muted/15 bg-card p-6 transition-colors hover:border-primary">
+              <Icon className="text-primary" aria-hidden="true" />
+              <h3 className="mt-4 font-display font-semibold">{title}</h3>
+              <p className="mt-2 text-muted">{text}</p>
+            </motion.div>
+          ))}
+        </div>
+      </Reveal>
+
       <Reveal>
         <SectionTitle title="Skills" text="The tools I work with." />
         <div className="grid gap-5 md:grid-cols-3">
           {skills.map(({ group, items }) => (
             <div key={group} className="rounded-2xl border border-muted/15 bg-card p-5">
               <h3 className="font-display font-semibold">{group}</h3>
-              <p className="mt-2 text-muted">{items.join(', ')}</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {items.map((name) => (
+                  <motion.li key={name} whileHover={{ scale: 1.1 }} className="rounded-full bg-primary/15 px-3 py-1 text-sm">
+                    {name}
+                  </motion.li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -75,6 +150,9 @@ export default function Home() {
           {projects.slice(0, 3).map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Button to="/projects" variant="outline">See all projects</Button>
         </div>
       </Reveal>
 

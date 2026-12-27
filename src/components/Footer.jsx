@@ -38,7 +38,7 @@ export default function Footer() {
               <span className="brand-mark" aria-hidden="true">SS</span>
               <span className="brand-copy">
                 <span className="brand-name">Sujit Sah</span>
-                <span className="brand-role">Frontend Developer</span>
+                <span className="brand-role">Aspiring Software Engineer</span>
               </span>
             </Link>
             <p>Building thoughtful, accessible experiences for the web.</p>

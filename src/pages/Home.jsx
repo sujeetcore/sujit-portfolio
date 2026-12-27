@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion'
-import { Code, Smartphone, Zap } from 'lucide-react'
+import { Code, Smartphone, Star, Zap } from 'lucide-react'
 import Button from '../components/Button.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -16,6 +16,13 @@ const services = [
   { icon: Code, title: 'React applications', text: 'Reusable components and clean, readable code.' },
   { icon: Smartphone, title: 'Responsive design', text: 'Layouts that work on phones, tablets and desktops.' },
   { icon: Zap, title: 'Smooth interfaces', text: 'Fast pages with purposeful animation.' },
+]
+
+const stars = [
+  '-top-3 left-1/2 -translate-x-1/2 size-6 fill-yellow-400 text-yellow-400',
+  'top-1/2 -right-2.5 -translate-y-1/2 size-5 fill-secondary text-secondary',
+  '-bottom-3 left-1/2 -translate-x-1/2 size-6 fill-primary text-primary',
+  'top-1/2 -left-2.5 -translate-y-1/2 size-5 fill-yellow-400 text-yellow-400',
 ]
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
@@ -39,7 +46,7 @@ export default function Home() {
         style={{ scaleX: scrollYProgress }}
       />
 
-      <section className="grid items-center gap-12 pt-8 md:grid-cols-[3fr_2fr]">
+      <section className="grid items-center gap-12 overflow-x-clip pt-8 md:grid-cols-[3fr_2fr]">
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.div variants={item} className="mb-5 inline-flex items-center gap-2 rounded-full border border-muted/20 bg-card/70 px-4 py-2 text-sm text-muted backdrop-blur">
             <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
@@ -62,8 +69,8 @@ export default function Home() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-xl leading-7 text-muted sm:text-lg">
-            Hi, I'm <strong className="text-text">Sujit Sah</strong>, a React.js developer in Kathmandu,
-            Nepal, creating fast, responsive interfaces that turn ideas into practical products.
+            Hi, I'm <strong className="text-text">Sujit Sah</strong>, a Full Stack Developer from Kathmandu, Nepal, passionate about building modern, responsive, 
+            and user-friendly web applications using React.js, Django, and PostgreSQL.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap gap-3">
@@ -77,17 +84,18 @@ export default function Home() {
         </motion.div>
 
         <motion.div
-          className="relative mx-auto w-64 sm:w-80"
+          className="relative mx-auto my-8 w-60 sm:w-80"
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
-          transition={{ duration: 0.6, y: { duration: 5, repeat: Infinity } }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
         >
           <motion.div
-            className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary blur-2xl"
+            className="absolute -inset-3 rounded-full bg-gradient-to-br from-primary to-secondary blur-2xl"
             animate={{ opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 4, repeat: Infinity }}
           />
-          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2.25rem] border-2 border-primary bg-card">
+
+          <div className="relative grid aspect-square place-items-center overflow-hidden rounded-full border-4 border-primary bg-card">
             <span className="font-display text-6xl font-bold text-muted">SS</span>
             <img
               src="/images/profile.jpg"
@@ -96,6 +104,17 @@ export default function Home() {
               onError={(e) => (e.currentTarget.style.display = 'none')}
             />
           </div>
+
+          <motion.div
+            className="pointer-events-none absolute -inset-6 rounded-full border border-dashed border-primary/50"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+            aria-hidden="true"
+          >
+            {stars.map((position) => (
+              <Star key={position} className={`absolute ${position}`} />
+            ))}
+          </motion.div>
         </motion.div>
       </section>
 

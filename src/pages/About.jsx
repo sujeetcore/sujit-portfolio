@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Code, Download, GraduationCap, Lightbulb, Rocket, Sparkles, Target } from 'lucide-react'
+import { Code, Download, GraduationCap, Lightbulb, Rocket, School, Sparkles, Target } from 'lucide-react'
 import Button from '../components/Button.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
@@ -8,9 +8,21 @@ import { skills } from '../data/skills.js'
 const timeline = [
   {
     icon: GraduationCap,
-    title: 'BIT, Year 3, Semester 5',
+    title: 'Bachelor of Information Technology (Hons), Year 3, Semester 5',
     place: 'Texas College of Management & IT, affiliated with Lincoln University College Malaysia',
     text: 'Studying subjects including Software Engineering, Web Technology, Database Management Systems, AI and System Analysis and Design.',
+  },
+  {
+    icon: School,
+    title: 'Higher Secondary Education (+2), Science Stream',
+    place: 'St. Lawrence College, Kathmandu, Nepal',
+    text: 'Completed higher secondary education, building a strong foundation in computer science and technology.',
+  },
+  {
+    icon: School,
+    title: 'School Level (SEE)',
+    place: 'Shree Deurali Secondary School, Bardibash, Mahottari, Nepal',
+    text: 'Completed secondary-level education under the National Examination Board (NEB), Nepal.',
   },
   {
     icon: Rocket,
@@ -81,9 +93,9 @@ export default function About() {
             </span>
           </h1>
           <p className="mt-5 max-w-xl leading-7 text-muted sm:text-lg">
-           I'm Sujit Sah, a Bachelor of Information Technology student and aspiring Full Stack Developer.
-            I love transforming ideas into modern, responsive, and user-friendly web
-             applications with clean design and efficient code.
+            I'm Sujit Sah, a Bachelor of Information Technology student and aspiring Full Stack Developer.
+            I love transforming ideas into modern, responsive and user-friendly web applications
+            with clean design and efficient code.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
@@ -99,7 +111,7 @@ export default function About() {
       </section>
 
       <Reveal>
-        <SectionTitle title="My journey" text="Education and web development, newest first." />
+        <SectionTitle title="My journey" text="My education and web development experience." />
         <ol className="space-y-6 border-l-2 border-primary/30 pl-8">
           {timeline.map(({ icon: Icon, title, place, text }) => (
             <motion.li
